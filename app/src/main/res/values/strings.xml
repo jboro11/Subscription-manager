@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">Subscription Manager</string>
+    <string name="nav_overview">Přehled</string>
+    <string name="nav_stats">Statistiky</string>
+    <string name="action_add_subscription">Přidat předplatné</string>
+    <string name="action_back">Zpět</string>
+    <string name="overview_title">Přehled předplatných</string>
+    <string name="overview_placeholder">Seznam předplatných bude brzy připraven.</string>
+    <string name="stats_title">Statistiky a nastavení</string>
+    <string name="stats_placeholder">Statistiky a nastavení budou brzy připraveny.</string>
+    <string name="detail_title_add">Nové předplatné</string>
+    <string name="detail_title_edit">Upravit předplatné</string>
+    <string name="detail_placeholder">Formulář předplatného bude brzy připraven.</string>
 </resources>
