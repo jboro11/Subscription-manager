@@ -20,7 +20,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
 import com.utb.subscriptionmanager.R
 import com.utb.subscriptionmanager.ui.detail.DetailScreen
 import com.utb.subscriptionmanager.ui.overview.OverviewScreen
@@ -99,10 +98,8 @@ fun SubscriptionNavHost() {
             composable<StatsRoute> {
                 StatsScreen()
             }
-            composable<DetailRoute> { entry ->
-                val route = entry.toRoute<DetailRoute>()
+            composable<DetailRoute> {
                 DetailScreen(
-                    subscriptionId = route.subscriptionId,
                     onNavigateBack = { navController.popBackStack() }
                 )
             }

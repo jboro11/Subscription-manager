@@ -4,11 +4,37 @@
     <string name="nav_stats">Statistiky</string>
     <string name="action_add_subscription">Přidat předplatné</string>
     <string name="action_back">Zpět</string>
+    <string name="action_save">Uložit</string>
+    <string name="action_delete">Smazat</string>
+    <string name="action_cancel">Zrušit</string>
+    <string name="action_confirm">Potvrdit</string>
+
     <string name="overview_title">Přehled předplatných</string>
     <string name="overview_placeholder">Seznam předplatných bude brzy připraven.</string>
     <string name="stats_title">Statistiky a nastavení</string>
     <string name="stats_placeholder">Statistiky a nastavení budou brzy připraveny.</string>
+
     <string name="detail_title_add">Nové předplatné</string>
     <string name="detail_title_edit">Upravit předplatné</string>
-    <string name="detail_placeholder">Formulář předplatného bude brzy připraven.</string>
+    <string name="detail_field_name">Název předplatného</string>
+    <string name="detail_field_price">Cena</string>
+    <string name="detail_field_currency">Měna</string>
+    <string name="detail_field_period">Perioda platby</string>
+    <string name="detail_field_next_date">Datum příští platby</string>
+    <string name="detail_field_category">Kategorie</string>
+    <string name="detail_field_note">Poznámka (volitelná)</string>
+    <string name="detail_error_name">Zadejte název předplatného.</string>
+    <string name="detail_error_price">Zadejte kladnou částku.</string>
+    <string name="detail_delete_subscription">Smazat předplatné</string>
+    <string name="detail_delete_dialog_title">Smazat předplatné?</string>
+    <string name="detail_delete_dialog_message">Opravdu chcete trvale odstranit toto předplatné?</string>
+
+    <string name="period_monthly">Měsíční</string>
+    <string name="period_yearly">Roční</string>
+
+    <string name="category_streaming">Streaming</string>
+    <string name="category_software">Software</string>
+    <string name="category_games">Hry</string>
+    <string name="category_music">Hudba</string>
+    <string name="category_other">Ostatní</string>
 </resources>
