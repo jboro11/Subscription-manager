@@ -10,7 +10,23 @@
     <string name="action_confirm">Potvrdit</string>
 
     <string name="overview_title">Přehled předplatných</string>
-    <string name="overview_placeholder">Seznam předplatných bude brzy připraven.</string>
+    <string name="overview_summary_title">Odhadované výdaje</string>
+    <string name="overview_summary_monthly">Měsíčně</string>
+    <string name="overview_summary_yearly">Ročně</string>
+    <string name="overview_filter_all">Vše</string>
+    <string name="overview_empty_title">Zatím žádná předplatná</string>
+    <string name="overview_empty_subtitle">Přidejte své první předplatné pomocí tlačítka +.</string>
+    <string name="overview_empty_filtered_title">V této kategorii nic není</string>
+    <string name="overview_empty_filtered_action">Zobrazit vše</string>
+    <string name="overview_due_today">dnes</string>
+    <string name="overview_converted_price">≈ %1$s</string>
+    <string name="overview_period_monthly_short">/ měs.</string>
+    <string name="overview_period_yearly_short">/ rok</string>
+    <plurals name="overview_due_in_days">
+        <item quantity="one">za %d den</item>
+        <item quantity="few">za %d dny</item>
+        <item quantity="other">za %d dní</item>
+    </plurals>
     <string name="stats_title">Statistiky a nastavení</string>
     <string name="stats_placeholder">Statistiky a nastavení budou brzy připraveny.</string>
 
