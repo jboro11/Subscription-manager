@@ -53,4 +53,21 @@
     <string name="category_games">Hry</string>
     <string name="category_music">Hudba</string>
     <string name="category_other">Ostatní</string>
+
+    <string name="notification_channel_name">Připomínky plateb</string>
+    <string name="notification_channel_description">Upozornění na blížící se platby předplatných</string>
+    <string name="notification_single_title">Blíží se platba: %1$s</string>
+    <string name="notification_due_today">Platba je splatná dnes.</string>
+    <plurals name="notification_due_in_days">
+        <item quantity="one">Platba je splatná za %d den.</item>
+        <item quantity="few">Platba je splatná za %d dny.</item>
+        <item quantity="other">Platba je splatná za %d dní.</item>
+    </plurals>
+    <plurals name="notification_multiple_title">
+        <item quantity="one">Blíží se %d platba</item>
+        <item quantity="few">Blíží se %d platby</item>
+        <item quantity="other">Blíží se %d plateb</item>
+    </plurals>
+    <string name="notification_test_title">Testovací upozornění</string>
+    <string name="notification_test_body">Upozornění na blížící se platby předplatných jsou správně nastavena.</string>
 </resources>
