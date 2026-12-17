@@ -2,6 +2,7 @@ package com.utb.subscriptionmanager.ui.overview
 
 import com.utb.subscriptionmanager.domain.Category
 import com.utb.subscriptionmanager.domain.Currency
+import com.utb.subscriptionmanager.domain.RefreshFailureReason
 import com.utb.subscriptionmanager.domain.Subscription
 import java.time.LocalDate
 
@@ -18,5 +19,8 @@ data class OverviewUiState(
     val displayCurrency: Currency = Currency.CZK,
     val totalMonthlyCost: Double = 0.0,
     val totalYearlyCost: Double = 0.0,
-    val hasAnySubscriptions: Boolean = false
+    val hasAnySubscriptions: Boolean = false,
+    val ratesUpdatedAtMillis: Long? = null,
+    val isRefreshingRates: Boolean = false,
+    val refreshError: RefreshFailureReason? = null
 )

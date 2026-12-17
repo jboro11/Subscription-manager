@@ -27,6 +27,15 @@
         <item quantity="few">za %d dny</item>
         <item quantity="other">za %d dní</item>
     </plurals>
+    <string name="overview_action_refresh_rates">Obnovit kurzy</string>
+    <string name="overview_action_retry">Zkusit znovu</string>
+    <string name="overview_rates_updated">Kurzy aktualizovány: %1$s</string>
+    <string name="overview_rates_fallback">Používají se orientační kurzy</string>
+
+    <string name="rates_error_no_internet">Nepodařilo se aktualizovat kurzy – zkontrolujte připojení k internetu.</string>
+    <string name="rates_error_timeout">Aktualizace kurzů vypršela – zkuste to prosím znovu.</string>
+    <string name="rates_error_server">Server s kurzy momentálně neodpovídá.</string>
+    <string name="rates_error_unknown">Nepodařilo se aktualizovat kurzy.</string>
     <string name="stats_title">Statistiky a nastavení</string>
     <string name="stats_placeholder">Statistiky a nastavení budou brzy připraveny.</string>
 
