@@ -17,6 +17,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.outlined.Subscriptions
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -24,6 +26,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
@@ -46,11 +50,21 @@ import com.utb.subscriptionmanager.R
 import com.utb.subscriptionmanager.domain.BillingPeriod
 import com.utb.subscriptionmanager.domain.Category
 import com.utb.subscriptionmanager.domain.Currency
+import com.utb.subscriptionmanager.domain.RefreshFailureReason
 import com.utb.subscriptionmanager.ui.common.formatPrice
 import com.utb.subscriptionmanager.ui.common.labelRes
+import com.utb.subscriptionmanager.ui.common.messageRes
+import java.time.Instant
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 private val DATE_FORMATTER: DateTimeFormatter = DateTimeFormatter.ofPattern("d. M. yyyy")
+private val UPDATED_AT_FORMATTER: DateTimeFormatter = DateTimeFormatter.ofPattern("d. M. yyyy HH:mm")
+
+private fun formatUpdatedAt(millis: Long): String =
+    Instant.ofEpochMilli(millis)
+        .atZone(ZoneId.systemDefault())
+        .format(UPDATED_AT_FORMATTER)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -65,7 +79,18 @@ fun OverviewScreen(
         contentWindowInsets = WindowInsets(0),
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.overview_title)) }
+                title = { Text(stringResource(R.string.overview_title)) },
+                actions = {
+                    IconButton(
+                        onClick = viewModel::refreshRates,
+                        enabled = !uiState.isRefreshingRates
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Refresh,
+                            contentDescription = stringResource(R.string.overview_action_refresh_rates)
+                        )
+                    }
+                }
             )
         },
         floatingActionButton = {
@@ -82,14 +107,30 @@ fun OverviewScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
+            if (uiState.isRefreshingRates) {
+                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            }
+
             SummaryCard(
                 totalMonthlyCost = uiState.totalMonthlyCost,
                 totalYearlyCost = uiState.totalYearlyCost,
                 displayCurrency = uiState.displayCurrency,
+                ratesUpdatedAtMillis = uiState.ratesUpdatedAtMillis,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
             )
+
+            uiState.refreshError?.let { error ->
+                RefreshErrorBanner(
+                    error = error,
+                    isRefreshing = uiState.isRefreshingRates,
+                    onRetryClick = viewModel::refreshRates,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 4.dp)
+                )
+            }
 
             CategoryFilterRow(
                 selectedCategory = uiState.selectedCategory,
@@ -154,6 +195,7 @@ private fun SummaryCard(
     totalMonthlyCost: Double,
     totalYearlyCost: Double,
     displayCurrency: Currency,
+    ratesUpdatedAtMillis: Long?,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -199,6 +241,60 @@ private fun SummaryCard(
                         fontWeight = FontWeight.SemiBold
                     )
                 }
+            }
+            Text(
+                text = if (ratesUpdatedAtMillis != null) {
+                    stringResource(
+                        R.string.overview_rates_updated,
+                        formatUpdatedAt(ratesUpdatedAtMillis)
+                    )
+                } else {
+                    stringResource(R.string.overview_rates_fallback)
+                },
+                style = MaterialTheme.typography.labelSmall
+            )
+        }
+    }
+}
+
+@Composable
+private fun RefreshErrorBanner(
+    error: RefreshFailureReason,
+    isRefreshing: Boolean,
+    onRetryClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.errorContainer,
+            contentColor = MaterialTheme.colorScheme.onErrorContainer
+        )
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.CloudOff,
+                contentDescription = null
+            )
+            Text(
+                text = stringResource(error.messageRes()),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.weight(1f)
+            )
+            TextButton(
+                onClick = onRetryClick,
+                enabled = !isRefreshing
+            ) {
+                Text(
+                    text = stringResource(R.string.overview_action_retry),
+                    color = MaterialTheme.colorScheme.onErrorContainer
+                )
             }
         }
     }
