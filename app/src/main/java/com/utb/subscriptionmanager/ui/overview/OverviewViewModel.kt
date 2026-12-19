@@ -2,10 +2,10 @@ package com.utb.subscriptionmanager.ui.overview
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.utb.subscriptionmanager.data.local.PreferencesRepository
 import com.utb.subscriptionmanager.data.local.SubscriptionRepository
 import com.utb.subscriptionmanager.data.remote.CurrencyRepository
 import com.utb.subscriptionmanager.domain.Category
-import com.utb.subscriptionmanager.domain.Currency
 import com.utb.subscriptionmanager.domain.RefreshFailureReason
 import com.utb.subscriptionmanager.domain.SubscriptionCalculator
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -18,9 +18,16 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import javax.inject.Inject
 
+private data class OverviewControls(
+    val selectedCategory: Category?,
+    val isRefreshingRates: Boolean,
+    val refreshError: RefreshFailureReason?
+)
+
 @HiltViewModel
 class OverviewViewModel @Inject constructor(
     subscriptionRepository: SubscriptionRepository,
+    preferencesRepository: PreferencesRepository,
     private val currencyRepository: CurrencyRepository
 ) : ViewModel() {
 
@@ -28,21 +35,31 @@ class OverviewViewModel @Inject constructor(
     private val isRefreshingRates = MutableStateFlow(false)
     private val refreshError = MutableStateFlow<RefreshFailureReason?>(null)
 
-    val uiState: StateFlow<OverviewUiState> = combine(
-        subscriptionRepository.observeSubscriptions(),
-        currencyRepository.observeRates(),
+    private val controls = combine(
         selectedCategory,
         isRefreshingRates,
         refreshError
-    ) { subscriptions, exchangeRates, category, refreshing, error ->
-        val displayCurrency = Currency.CZK
+    ) { category, refreshing, error ->
+        OverviewControls(
+            selectedCategory = category,
+            isRefreshingRates = refreshing,
+            refreshError = error
+        )
+    }
+
+    val uiState: StateFlow<OverviewUiState> = combine(
+        subscriptionRepository.observeSubscriptions(),
+        currencyRepository.observeRates(),
+        preferencesRepository.mainCurrency,
+        controls
+    ) { subscriptions, exchangeRates, displayCurrency, uiControls ->
         val rates = exchangeRates.ratesToEur
         val today = LocalDate.now()
 
-        val filtered = if (category == null) {
+        val filtered = if (uiControls.selectedCategory == null) {
             subscriptions
         } else {
-            subscriptions.filter { it.category == category }
+            subscriptions.filter { it.category == uiControls.selectedCategory }
         }
 
         val items = filtered
@@ -70,7 +87,7 @@ class OverviewViewModel @Inject constructor(
 
         OverviewUiState(
             items = items,
-            selectedCategory = category,
+            selectedCategory = uiControls.selectedCategory,
             displayCurrency = displayCurrency,
             totalMonthlyCost = SubscriptionCalculator.totalMonthlyCost(
                 subscriptions = filtered,
@@ -84,8 +101,8 @@ class OverviewViewModel @Inject constructor(
             ),
             hasAnySubscriptions = subscriptions.isNotEmpty(),
             ratesUpdatedAtMillis = exchangeRates.updatedAtMillis,
-            isRefreshingRates = refreshing,
-            refreshError = error
+            isRefreshingRates = uiControls.isRefreshingRates,
+            refreshError = uiControls.refreshError
         )
     }.stateIn(
         scope = viewModelScope,
