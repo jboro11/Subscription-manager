@@ -37,7 +37,36 @@
     <string name="rates_error_server">Server s kurzy momentálně neodpovídá.</string>
     <string name="rates_error_unknown">Nepodařilo se aktualizovat kurzy.</string>
     <string name="stats_title">Statistiky a nastavení</string>
-    <string name="stats_placeholder">Statistiky a nastavení budou brzy připraveny.</string>
+    <string name="stats_section_spending">Měsíční výdaje podle kategorií</string>
+    <string name="stats_total_monthly">Celkem měsíčně: %1$s</string>
+    <string name="stats_empty_spending">Zatím nejsou žádná předplatná pro výpočet statistik.</string>
+    <string name="stats_category_value">%1$s (%2$d %%)</string>
+
+    <string name="stats_section_settings">Nastavení</string>
+    <string name="stats_setting_main_currency">Hlavní měna</string>
+    <string name="stats_setting_reminder_lead">Předstih upozornění před platbou</string>
+    <plurals name="stats_lead_days">
+        <item quantity="one">%d den</item>
+        <item quantity="few">%d dny</item>
+        <item quantity="other">%d dní</item>
+    </plurals>
+
+    <string name="stats_section_tools">Upozornění a export</string>
+    <string name="stats_action_test_notification">Otestovat notifikaci</string>
+    <string name="stats_action_export_csv">Export do CSV</string>
+    <string name="stats_notification_sent">Testovací notifikace byla odeslána.</string>
+    <string name="stats_notification_denied">Oprávnění pro notifikace bylo zamítnuto. Povolte ho v nastavení aplikace.</string>
+    <string name="stats_export_error">Export do CSV se nezdařil.</string>
+    <string name="stats_export_chooser_title">Sdílet export předplatných (CSV)</string>
+    <string name="stats_export_share_subject">Export předplatných</string>
+
+    <string name="csv_header_name">Název</string>
+    <string name="csv_header_price">Cena</string>
+    <string name="csv_header_currency">Měna</string>
+    <string name="csv_header_period">Perioda</string>
+    <string name="csv_header_next_date">Příští platba</string>
+    <string name="csv_header_category">Kategorie</string>
+    <string name="csv_header_note">Poznámka</string>
 
     <string name="detail_title_add">Nové předplatné</string>
     <string name="detail_title_edit">Upravit předplatné</string>
